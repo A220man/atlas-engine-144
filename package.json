@@ -1,0 +1,21 @@
+{
+  "name": "atlas-engine-144",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "jest": {
+    "transform": {},
+    "testEnvironment": "node",
+    "transformIgnorePatterns": ["/node_modules/three/"]
+  }
+}
