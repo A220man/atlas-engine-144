@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "current_feature": "loader-obj",
+  "features": [
+    {
+      "id": "loader-obj",
+      "title": "OBJLoader: Load .obj mesh files",
+      "status": "done",
+      "acceptance": [
+        "Can load a simple .obj mesh with positions and faces",
+        "Mesh is visible in the rendered scene",
+        "No JavaScript errors on load"
+      ],
+      "implementation": [
+        "src/loaders/OBJLoader.js - OBJLoader implementation"
+      ],
+      "tests": [
+        "test/loaders/OBJLoader.test.js - basic load test"
+      ]
+    }
+  ]
+}
