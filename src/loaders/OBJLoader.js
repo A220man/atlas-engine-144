@@ -127,11 +127,14 @@ class OBJLoader {
 
     // Normals
     if (normals.length > 0) {
-      const normalsData = new Float32Array(normals.length * 3);
-      for (let i = 0; i < normals.length; i++) {
-        normalsData[i * 3 + 0] = normals[i].x;
-        normalsData[i * 3 + 1] = normals[i].y;
-        normalsData[i * 3 + 2] = normals[i].z;
+      // Use up to vertices.length normals, cycling if fewer normals than vertices
+      const normalCount = vertices.length;
+      const normalsData = new Float32Array(normalCount * 3);
+      for (let i = 0; i < normalCount; i++) {
+        const ni = i % normals.length; // cycle through available normals
+        normalsData[i * 3 + 0] = normals[ni].x;
+        normalsData[i * 3 + 1] = normals[ni].y;
+        normalsData[i * 3 + 2] = normals[ni].z;
       }
       geometry.setAttribute('normal', new THREE.BufferAttribute(normalsData, 3));
     } else {
